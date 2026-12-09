@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إعلانية 6م × 3م | مضر للعقارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @page {
+      size: 600mm 300mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-start;
+      padding: 8px 14px;
+      background: #ffffff;
+    }
+
+    .print-btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #06204F;
+      border: 1.5px solid #C9961A;
+      border-radius: 6px;
+      padding: 5px 14px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #0B2E6B;
+    }
+
+    .board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      container-type: inline-size;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 18% 54% 28%;
+      background: #06204F;
+      color: #FFFFFF;
+    }
+
+    /* الشعار الدائري المكبّر في الزاوية اليمينية */
+    .logo-container {
+      position: absolute;
+      top: 1.35cqw;
+      right: 3.4cqw;
+      width: 13.6cqw;
+      height: 13.6cqw;
+      z-index: 10;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0.45cqw 1cqw rgba(4, 18, 48, 0.28));
+    }
+
+    .logo-container svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 1. TOP BAR (18% = 9cqw) */
+    .top-bar {
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .top-bar-inner {
+      flex: 1;
+      padding: 0.15cqw 3.8cqw 0.15cqw 3.8cqw;
+      padding-right: 19cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5cqw;
+      min-height: 0;
+    }
+
+    .header-ornament {
+      flex: 1;
+      height: 1.6cqw;
+      display: block;
+      min-width: 4cqw;
+    }
+
+    .type-badge {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #06204F 0%, #0B2E6B 100%);
+      color: #FFFFFF;
+      border: 0.22cqw solid #C9961A;
+      border-radius: 0.9cqw;
+      padding: 0.75cqw 2.2cqw;
+      font-size: 2.35cqw;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 0.25cqw 0.7cqw rgba(6, 32, 79, 0.18);
+    }
+
+    .gold-rule {
+      width: 100%;
+      height: 0.35cqw;
+      background: linear-gradient(90deg, #B8860B 0%, #F5D76E 50%, #C9961A 100%);
+      flex-shrink: 0;
+    }
+
+    /* 2. MAIN AREA (54% = 27cqw) */
+    .main-area {
+      background: radial-gradient(circle at 75% 45%, #0F3980 0%, #0B2E6B 42%, #06204F 100%);
+      padding: 1.8cqw 3.8cqw 1.8cqw 3.8cqw;
+      padding-right: 18.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.6cqw;
+      overflow: hidden;
+    }
+
+    .main-copy {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .headline-box {
+      display: inline-block;
+      text-align: right;
+      margin-bottom: 1.2cqw;
+    }
+
+    .headline {
+      font-size: 6.0cqw;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .headline-underline {
+      width: 100%;
+      height: 0.42cqw;
+      margin-top: 0.5cqw;
+      border-radius: 0.3cqw;
+      background: linear-gradient(90deg, #B8860B 0%, #F5D76E 50%, #C9961A 100%);
+    }
+
+    .subheadline {
+      font-size: 2.95cqw;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #9CC3F0;
+      text-align: right;
+      margin-bottom: 1cqw;
+    }
+
+    .area-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 1.1cqw;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .area-label {
+      font-size: 3cqw;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .area-value {
+      font-size: 4.9cqw;
+      font-weight: 900;
+      line-height: 1;
+      color: #F5D76E;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .area-unit {
+      font-size: 3.4cqw;
+      font-weight: 900;
+      color: #F5D76E;
+    }
+
+    .qr-card {
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border: 0.28cqw solid #C9961A;
+      border-radius: 1.3cqw;
+      padding: 1.1cqw 1.25cqw 0.95cqw 1.25cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65cqw;
+      box-shadow: 0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-box {
+      width: 16.5cqw;
+      height: 16.5cqw;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img,
+    .qr-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-label {
+      font-size: 1.8cqw;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #06204F;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* 3. CONTACTS BAR (28% = 14cqw) */
+    .contacts-bar {
+      background: linear-gradient(180deg, #04173B 0%, #06204F 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .contacts-inner {
+      flex: 1;
+      padding: 0.6cqw 3.8cqw 0.4cqw 3.8cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      min-height: 0;
+    }
+
+    .contacts-title {
+      font-size: 1.95cqw;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #9CC3F0;
+      text-align: right;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      align-items: center;
+    }
+
+    .contact-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25cqw;
+      padding: 0 1cqw;
+      border-left: 0.16cqw solid #C9961A;
+    }
+
+    .contact-col:last-child {
+      border-left: none;
+    }
+
+    .contact-name {
+      font-size: 2.15cqw;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .contact-phone {
+      font-size: 3.25cqw;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #F5D76E;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04cqw;
+    }
+
+    .bottom-wave {
+      width: 100%;
+      height: 1.5cqw;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 600mm;
+        height: 300mm;
+        margin: 0;
+        padding: 0;
+        background: #06204F;
+        overflow: hidden;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .board {
+        width: 600mm;
+        height: 300mm;
+        aspect-ratio: auto;
+        margin: 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button type="button" class="print-btn" onclick="window.print()">طباعة / حفظ PDF</button>
+  </div>
+
+  <main class="board" aria-label="لوحة إعلانية عقارية 6 متر في 3 متر">
+
+    <!-- الشعار بإطار دائري مكبّر في الزاوية اليمينية -->
+    <div class="logo-container">
+      <svg viewBox="-80 -270 1560 1560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار مضر للعقارات">
+        <defs>
+          <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B8860B" />
+            <stop offset="50%" stop-color="#F5D76E" />
+            <stop offset="100%" stop-color="#C9961A" />
+          </linearGradient>
+
+          <linearGradient id="goldArcGrad" x1="0%" y1="65%" x2="100%" y2="20%">
+            <stop offset="0%" stop-color="#6E4A03" />
+            <stop offset="22%" stop-color="#B8860B" />
+            <stop offset="55%" stop-color="#E5B93B" />
+            <stop offset="80%" stop-color="#FCE48A" />
+            <stop offset="100%" stop-color="#D49E1A" />
+          </linearGradient>
+
+          <linearGradient id="goldBuildingFront" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D49E1A" />
+            <stop offset="45%" stop-color="#F5D76E" />
+            <stop offset="100%" stop-color="#B8860B" />
+          </linearGradient>
+
+          <linearGradient id="goldBuildingSide" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8A6008" />
+            <stop offset="50%" stop-color="#C9961A" />
+            <stop offset="100%" stop-color="#3D2903" />
+          </linearGradient>
+
+          <linearGradient id="goldGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF5" />
+            <stop offset="60%" stop-color="#FDE9A2" />
+            <stop offset="100%" stop-color="#E6B84C" />
+          </linearGradient>
+
+          <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FCE48A" />
+            <stop offset="40%" stop-color="#E5B93B" />
+            <stop offset="75%" stop-color="#B8860B" />
+            <stop offset="100%" stop-color="#C9961A" />
+          </linearGradient>
+
+          <linearGradient id="goldLineLeft" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#7A5404" />
+            <stop offset="55%" stop-color="#E5B93B" />
+            <stop offset="100%" stop-color="#9E7108" />
+          </linearGradient>
+
+          <linearGradient id="goldLineRight" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#9E7108" />
+            <stop offset="45%" stop-color="#E5B93B" />
+            <stop offset="100%" stop-color="#7A5404" />
+          </linearGradient>
+
+          <linearGradient id="navyMGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#081845" />
+            <stop offset="35%" stop-color="#0F3594" />
+            <stop offset="60%" stop-color="#1747BA" />
+            <stop offset="100%" stop-color="#051030" />
+          </linearGradient>
+
+          <linearGradient id="navyBuildingFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#061233" />
+            <stop offset="100%" stop-color="#133385" />
+          </linearGradient>
+
+          <linearGradient id="navyBuildingSide" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#153A99" />
+            <stop offset="100%" stop-color="#071336" />
+          </linearGradient>
+
+          <linearGradient id="navyGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F2F6FC" />
+            <stop offset="60%" stop-color="#C4D4ED" />
+            <stop offset="100%" stop-color="#87A3CF" />
+          </linearGradient>
+
+          <linearGradient id="navyTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0A1B4D" />
+            <stop offset="50%" stop-color="#051033" />
+            <stop offset="100%" stop-color="#02081C" />
+          </linearGradient>
+
+          <clipPath id="underArcClip">
+            <path d="M 0,650 
+                     L 0,1000 
+                     L 1400,1000 
+                     L 1400,260 
+                     L 1060,295 
+                     C 985,264 900,268 830,277 
+                     C 650,300 445,412 250,582 
+                     Z" />
+          </clipPath>
+        </defs>
+
+        <!-- الإطار الدائري المزدوج المحيط باللوجو -->
+        <circle cx="700" cy="510" r="755" fill="#FFFFFF" stroke="#06204F" stroke-width="18" />
+        <circle cx="700" cy="510" r="728" fill="#FFFFFF" stroke="url(#ringGoldGrad)" stroke-width="24" />
+
+        <!-- 1. الأبراج الأربعة -->
+        <g id="skyscrapers">
+          <g id="building-1">
+            <polygon points="368,425 368,248 432,216 432,378" fill="url(#goldBuildingFront)" />
+            <polygon points="438,374 438,216 476,238 476,350" fill="url(#goldBuildingSide)" />
+            <polygon points="376,412 376,256 402,243 402,394" fill="url(#goldGlass)" />
+            <polygon points="408,390 408,240 424,232 424,380" fill="url(#goldGlass)" />
+            <line x1="376" y1="305" x2="402" y2="294" stroke="#B8860B" stroke-width="3" />
+            <line x1="376" y1="355" x2="402" y2="344" stroke="#B8860B" stroke-width="3" />
+            <line x1="376" y1="382" x2="424" y2="362" stroke="#B8860B" stroke-width="3" />
+            <line x1="376" y1="398" x2="424" y2="378" stroke="#B8860B" stroke-width="3" />
+            <polygon points="444,366 444,236 456,243 456,358" fill="#3D2903" opacity="0.65" />
+          </g>
+
+          <g id="building-2">
+            <polygon points="488,342 488,172 560,136 560,302" fill="url(#goldBuildingFront)" />
+            <polygon points="566,299 566,136 610,162 610,280" fill="url(#goldBuildingSide)" />
+            <polygon points="498,330 498,182 528,167 528,312" fill="url(#goldGlass)" />
+            <polygon points="535,308 535,163 552,155 552,298" fill="url(#goldGlass)" />
+            <line x1="498" y1="235" x2="552" y2="210" stroke="#B8860B" stroke-width="3" />
+            <line x1="498" y1="295" x2="552" y2="272" stroke="#B8860B" stroke-width="3" />
+            <polygon points="574,292 574,158 592,168 592,284" fill="#FDE9A2" opacity="0.75" />
+          </g>
+
+          <g id="building-3">
+            <polygon points="622,276 622,94 694,55 694,250" fill="url(#navyBuildingFront)" />
+            <polygon points="700,248 700,55 760,90 760,231" fill="url(#navyBuildingSide)" />
+            <polygon points="638,266 638,108 674,89 674,254" fill="url(#navyGlass)" />
+            <line x1="656" y1="98" x2="656" y2="260" stroke="#061233" stroke-width="2.5" />
+            <line x1="638" y1="158" x2="674" y2="142" stroke="#061233" stroke-width="2.5" />
+            <line x1="638" y1="215" x2="674" y2="202" stroke="#061233" stroke-width="3.5" />
+            <polygon points="638,242 674,230 674,254 638,266" fill="#061233" />
+            <polygon points="716,238 716,86 732,96 732,233" fill="#F2F6FC" />
+            <polygon points="738,231 738,100 748,106 748,228" fill="#F2F6FC" />
+            <line x1="716" y1="135" x2="748" y2="148" stroke="#133385" stroke-width="3" />
+            <line x1="716" y1="185" x2="748" y2="195" stroke="#133385" stroke-width="3" />
+            <line x1="716" y1="215" x2="748" y2="222" stroke="#133385" stroke-width="3" />
+          </g>
+
+          <g id="building-4">
+            <polygon points="768,228 768,162 824,132 824,212" fill="url(#navyBuildingFront)" />
+            <polygon points="830,210 830,132 886,165 886,204" fill="url(#navyBuildingSide)" />
+            <polygon points="782,222 782,174 810,160 810,214" fill="url(#navyGlass)" />
+            <line x1="796" y1="167" x2="796" y2="218" stroke="#061233" stroke-width="3" />
+            <line x1="782" y1="196" x2="810" y2="184" stroke="#061233" stroke-width="3" />
+            <polygon points="844,206 844,162 872,178 872,203" fill="#F2F6FC" />
+            <line x1="858" y1="170" x2="858" y2="205" stroke="#133385" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- 2. حرف M الكبير -->
+        <g id="letter-m" clip-path="url(#underArcClip)">
+          <path d="M 455,392
+                   L 622,350
+                   L 720,458
+                   L 848,284
+                   L 972,280
+                   L 972,284
+                   C 952,286 940,291 940,305
+                   L 940,554
+                   C 940,568 952,573 972,575
+                   L 972,579
+                   L 835,579
+                   L 835,575
+                   C 852,573 858,568 858,554
+                   L 858,395
+                   L 745,552
+                   C 732,570 712,570 698,552
+                   L 562,395
+                   L 562,554
+                   C 562,568 568,573 586,575
+                   L 586,579
+                   L 462,579
+                   L 462,575
+                   C 482,573 494,568 494,554
+                   L 494,402
+                   C 494,394 478,392 455,392 Z"
+                fill="url(#navyMGrad)" />
+        </g>
+
+        <!-- 3. القوس الذهبي المنحني -->
+        <g id="golden-arc">
+          <path d="M 245,575
+                   C 410,365 735,205 970,212
+                   C 1045,215 1098,255 1092,302
+                   C 1090,314 1082,312 1076,304
+                   C 1045,265 980,256 895,264
+                   C 685,284 445,405 250,578
+                   C 246,581 242,578 245,575 Z"
+                fill="url(#goldArcGrad)" />
+          <path d="M 255,565 C 420,362 738,208 970,215 C 1035,217 1082,250 1089,292"
+                fill="none" stroke="#FFF8DC" stroke-width="2" opacity="0.75" />
+        </g>
+
+        <!-- 4. اسم الشركة -->
+        <g id="company-name">
+          <text x="700" y="762"
+                text-anchor="middle"
+                font-family="'Cairo', sans-serif"
+                font-weight="900"
+                font-size="185"
+                fill="url(#navyTextGrad)">مضر للعقارات</text>
+        </g>
+
+        <!-- 5. الشعار اللفظي والخطوط الذهبية -->
+        <g id="slogan-group">
+          <g id="left-lines">
+            <polygon points="88,898 282,882 282,891" fill="url(#goldLineLeft)" />
+            <polygon points="138,914 282,911 282,920" fill="url(#goldLineLeft)" />
+          </g>
+
+          <text x="700" y="925"
+                text-anchor="middle"
+                font-family="'Cairo', sans-serif"
+                font-weight="800"
+                font-size="88"
+                fill="url(#goldTextGrad)"
+                stroke="#6E4A03"
+                stroke-width="1.8"
+                paint-order="stroke fill">خبرة . ثقة . أمانة</text>
+
+          <g id="right-lines">
+            <polygon points="1126,882 1312,898 1126,891" fill="url(#goldLineRight)" />
+            <polygon points="1126,911 1262,914 1126,920" fill="url(#goldLineRight)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 1. TOP BAR -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <svg class="header-ornament" viewBox="0 0 300 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ornamentGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B8860B" />
+              <stop offset="50%" stop-color="#F5D76E" />
+              <stop offset="100%" stop-color="#C9961A" />
+            </linearGradient>
+          </defs>
+          <polygon points="0,6 300,4 300,7.5 0,6" fill="url(#ornamentGold)" />
+          <polygon points="50,14 300,12.5 300,15.5 50,14" fill="url(#ornamentGold)" />
+        </svg>
+
+        <div class="type-badge">عقار تجاري للبيع</div>
+      </div>
+      <div class="gold-rule" aria-hidden="true"></div>
+    </header>
+
+    <!-- 2. MAIN AREA -->
+    <section class="main-area">
+      <div class="main-copy">
+        <div class="headline-box">
+          <h1 class="headline">فرصة استثمارية</h1>
+          <div class="headline-underline" aria-hidden="true"></div>
+        </div>
+        <p class="subheadline">مبنى تجاري مع أراضٍ تابعة</p>
+        <div class="area-line">
+          <span class="area-label">إجمالي المساحة:</span>
+          <span class="area-value" dir="ltr">8,000</span>
+          <span class="area-unit">م²</span>
+        </div>
+      </div>
+
+      <aside class="qr-card">
+        <div class="qr-box" id="qrcode"></div>
+        <p class="qr-label">امسح لمشاهدة العقار</p>
+      </aside>
+    </section>
+
+    <!-- 3. CONTACTS BAR -->
+    <footer class="contacts-bar">
+      <div class="gold-rule" aria-hidden="true"></div>
+      <div class="contacts-inner">
+        <h2 class="contacts-title">للتواصل واستقبال العروض:</h2>
+        <div class="contacts-grid">
+          <div class="contact-col">
+            <span class="contact-name">مضر الشوارغي</span>
+            <span class="contact-phone" dir="ltr">+963 982 717 463</span>
+          </div>
+          <div class="contact-col">
+            <span class="contact-name">تيسير محمود الرحال</span>
+            <span class="contact-phone" dir="ltr">+966 59 633 5320</span>
+          </div>
+          <div class="contact-col">
+            <span class="contact-name">علاء محمود الرحال</span>
+            <span class="contact-phone" dir="ltr">+966 56 888 0627</span>
+          </div>
+        </div>
+      </div>
+      <svg class="bottom-wave" viewBox="0 0 1200 36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B8860B" />
+            <stop offset="50%" stop-color="#F5D76E" />
+            <stop offset="100%" stop-color="#C9961A" />
+          </linearGradient>
+        </defs>
+        <path d="M 0,18 C 300,2 600,32 900,15 C 1050,7 1135,12 1200,9 L 1200,36 L 0,36 Z" fill="#0B2E6B" />
+        <path d="M 0,25 C 320,12 640,34 960,21 C 1080,16 1150,21 1200,19 L 1200,36 L 0,36 Z" fill="#9CC3F0" opacity="0.28" />
+        <path d="M 0,16 C 300,0 600,30 900,13 C 1050,5 1135,10 1200,7 L 1200,11 C 1135,14 1050,9 900,17 C 600,34 300,4 0,20 Z" fill="url(#waveGold)" />
+      </svg>
+    </footer>
+
+  </main>
+
+  <script>
+    const PROPERTY_URL = "https://cassiaman.github.io/landpagetaj/";
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: PROPERTY_URL,
+      width: 600,
+      height: 600,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+
+</body>
+</html>
